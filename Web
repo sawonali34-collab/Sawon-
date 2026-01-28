@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>আমার সার্ভিস | My Service</title>
+  <style>
+    body {font-family: Arial, sans-serif; margin: 0; line-height: 1.6;}
+    header {background: #0f766e; color: #fff; padding: 16px;}
+    nav a {color: #fff; margin-right: 12px; text-decoration: none; font-weight: bold;}
+    section {padding: 20px;}
+    .container {max-width: 1000px; margin: auto;}
+    .card {background: #f5f5f5; padding: 16px; border-radius: 8px; margin-bottom: 16px;}
+    footer {background: #111827; color: #fff; text-align: center; padding: 12px;}
+    .lang {float: right;}
+    button {padding: 8px 12px; border: none; border-radius: 6px; cursor: pointer;}
+    a.cta {display:inline-block; margin-top:10px; padding:10px 16px; background:#0f766e; color:#fff; text-decoration:none; border-radius:6px;}
+    @media (max-width:600px){ nav a {display:block; margin:8px 0;} .lang{float:none;} }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <span class="lang">
+        <button onclick="setLang('bn')">বাংলা</button>
+        <button onclick="setLang('en')">English</button>
+      </span>
+      <h1 id="title">আমার সার্ভিস</h1>
+      <nav>
+        <a href="#home" id="navHome">হোম</a>
+        <a href="#about" id="navAbout">আমাদের সম্পর্কে</a>
+        <a href="#gallery" id="navGallery">গ্যালারি</a>
+        <a href="#contact" id="navContact">যোগাযোগ</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="home" class="container">
+    <div class="card">
+      <h2 id="homeTitle">স্বাগতম</h2>
+      <p id="homeText">আমাদের সার্ভিস আপনার প্রয়োজনীয় সমাধান দেবে। দ্রুত, নিরাপদ এবং দক্ষ সেবা আমরা প্রদান করি।</p>
+      <a href="https://wa.me/8801XXXXXXXXX" class="cta">WhatsApp Now</a>
+    </div>
+  </section>
+
+  <section id="about" class="container">
+    <div class="card">
+      <h2 id="aboutTitle">আমাদের সম্পর্কে</h2>
+      <p id="aboutText">আমাদের সার্ভিস দল অভিজ্ঞ এবং আপনার সন্তুষ্টিই আমাদের লক্ষ্য। যেকোনো কাজ আমরা সঠিকভাবে সম্পন্ন করি।</p>
+    </div>
+  </section>
+
+  <section id="gallery" class="container">
+    <div class="card">
+      <h2 id="galleryTitle">গ্যালারি</h2>
+      <p id="galleryText">এখানে আমরা সম্পন্ন করা কাজের ছবি দেখাতে পারি। আপনার কাজের রেফারেন্স হিসেবে ব্যবহার করুন।</p>
+    </div>
+  </section>
+
+  <section id="contact" class="container">
+    <div class="card">
+      <h2 id="contactTitle">যোগাযোগ</h2>
+      <p id="contactText">ফোন: 01XXXXXXXXX<br/>ইমেইল: example@email.com</p>
+      <a href="https://wa.me/8801XXXXXXXXX" class="cta">WhatsApp Now</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 My Service</p>
+  </footer>
+
+  <script>
+    const content = {
+      bn: {
+        title:'আমার সার্ভিস', navHome:'হোম', navAbout:'আমাদের সম্পর্কে', navGallery:'গ্যালারি', navContact:'যোগাযোগ',
+        homeTitle:'স্বাগতম', homeText:'আমাদের সার্ভিস আপনার প্রয়োজনীয় সমাধান দেবে। দ্রুত, নিরাপদ এবং দক্ষ সেবা আমরা প্রদান করি।',
+        aboutTitle:'আমাদের সম্পর্কে', aboutText:'আমাদের সার্ভিস দল অভিজ্ঞ এবং আপনার সন্তুষ্টিই আমাদের লক্ষ্য। যেকোনো কাজ আমরা সঠিকভাবে সম্পন্ন করি।',
+        galleryTitle:'গ্যালারি', galleryText:'এখানে আমরা সম্পন্ন করা কাজের ছবি দেখাতে পারি। আপনার কাজের রেফারেন্স হিসেবে ব্যবহার করুন।',
+        contactTitle:'যোগাযোগ', contactText:'ফোন: 01XXXXXXXXX ইমেইল: example@email.com'
+      },
+      en: {
+        title:'My Service', navHome:'Home', navAbout:'About', navGallery:'Gallery', navContact:'Contact',
+        homeTitle:'Welcome', homeText:'Our service provides the solutions you need. Fast, safe, and professional service.',
+        aboutTitle:'About Us', aboutText:'Our service team is experienced and your satisfaction is our goal. We complete every task efficiently.',
+        galleryTitle:'Gallery', galleryText:'Here we can showcase photos of completed work as references for you.',
+        contactTitle:'Contact', contactText:'Phone: 01XXXXXXXXX Email: example@email.com'
+      }
+    };
+    function setLang(l){
+      Object.keys(content[l]).forEach(id=>{
+        const el=document.getElementById(id);
+        if(el) el.innerText=content[l][id];
+      });
+    }
+  </script>
+</body>
+</html>
